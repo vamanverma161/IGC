@@ -1,0 +1,66 @@
+# GemCertify - Premium Gem Certification Website - Setup Guide
+
+## Overview
+This guide explains how to run the GemCertify website locally on your machine.
+
+## Prerequisites
+- Node.js 18+ or Bun
+- npm, yarn, or bun
+
+## Steps to Run the Website
+
+### Step 1: Install Dependencies
+Run the following command to install all necessary dependencies:
+
+```
+bun install
+```
+
+### Step 2: Set Up Environment Variables
+Create a `.env.local` file in the root directory with the following content:
+```
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="your-secret-key-here"
+NEXTAUTH_URL="http://localhost:3001"
+```
+
+### Step 3: Initialize Database
+Run the following command to initialize the database:
+```
+bun run db:push
+```
+
+### Step 4: Run the Development Server
+Run the following command to start the development server:
+```
+bun run dev
+```
+
+The application will be available at `http://localhost:3001` (or `http://localhost:3000` if using the original configuration).
+
+## Alternative Commands
+- To build for production: `bun run build`
+- To start production server: `bun run start`
+- To run database migration: `bun run db:migrate`
+- To generate Prisma client: `bun run db:generate`
+
+## Troubleshooting
+1. If you encounter a port conflict (address already in use), you may need to change the port in `package.json` or close other applications using the same port.
+2. If you see a lock error, delete the `.next` folder and try again:
+   ```
+   npx rimraf .next
+   ```
+3. Make sure you have Bun installed. If not, install it from https://bun.sh/
+
+## Admin Panel Access
+1. Register an admin account at `/admin/register`
+2. Log in at `/admin/login`
+3. Access the full admin panel features
+
+## Features
+- Home Page with animated hero section
+- About, Services, and Gemology pages
+- Gem Identification with 5-digit certificate verification
+- Contact form with validation
+- Vlogs page with video gallery
+- Admin dashboard for managing certificates, vlogs, and popups
